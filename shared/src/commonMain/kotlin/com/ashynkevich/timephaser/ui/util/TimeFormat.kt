@@ -1,18 +1,14 @@
 package com.ashynkevich.timephaser.ui.util
 
-import java.util.Locale
-
 /** Formats a duration in seconds as mm:ss, or h:mm:ss when at least one hour. */
 fun formatClock(totalSeconds: Long): String {
     val seconds = totalSeconds.coerceAtLeast(0L)
     val hours = seconds / 3600
     val minutes = (seconds % 3600) / 60
     val secs = seconds % 60
-    return if (hours > 0) {
-        String.format(Locale.US, "%d:%02d:%02d", hours, minutes, secs)
-    } else {
-        String.format(Locale.US, "%02d:%02d", minutes, secs)
-    }
+    val mm = minutes.toString().padStart(2, '0')
+    val ss = secs.toString().padStart(2, '0')
+    return if (hours > 0) "$hours:$mm:$ss" else "$mm:$ss"
 }
 
 /** Compact human duration, e.g. "45 min", "30 s" or "1 h 30 min". */

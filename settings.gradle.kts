@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "TimePhaser"
-include(":app")
+include(":app", ":shared")
