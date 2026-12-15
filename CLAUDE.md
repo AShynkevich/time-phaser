@@ -66,9 +66,7 @@ TimePhaser/
 - **Never run `git commit`, `git push`, `git tag`, or any history-rewriting command
   without the owner's explicit approval for that action.** Editing files and showing
   `git diff` / `git status` is fine; committing and pushing is not.
-- **Standing approval:** the owner has approved committing and pushing app-code
-  changes to `main` after every verified change — no need to ask each time.
-- Tags, releases, and any history rewrite / force-push still require explicit approval.
+- Never force-push or rewrite published history without explicit approval.
 
 ## 4. Commands
 

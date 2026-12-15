@@ -116,14 +116,16 @@ containers and missing `weight` usually break.
 
 ---
 
-## R5 — Verify on a connected real device first
+## R5 — Deploy every app-code change to a device, real device first
 
-When a change is ready to verify on a device, `adb devices` decides the target:
+After every app-code change, build and install the app on a device before reporting the
+change done, and verify the change there. `adb devices` decides the target:
 
 - If a **real (physical) device** is connected, install and verify the build there **first**.
-- Use the emulator only when no real device is attached.
+- Otherwise install and verify on the emulator (AVD / virtual device).
 
-Never skip a connected real device in favour of the emulator.
+Never skip a connected real device in favour of the emulator, and never leave the latest
+app-code changes undeployed on the device.
 
 ---
 
