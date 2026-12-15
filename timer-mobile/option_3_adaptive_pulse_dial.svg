@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1726"/>
+      <stop offset="100%" stop-color="#060A12"/>
+    </linearGradient>
+
+    <linearGradient id="outerArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F2FE"/>
+      <stop offset="100%" stop-color="#4FACFE"/>
+    </linearGradient>
+
+    <linearGradient id="midArc" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7F00FF"/>
+      <stop offset="100%" stop-color="#E100FF"/>
+    </linearGradient>
+
+    <linearGradient id="innerArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F5A0"/>
+      <stop offset="100%" stop-color="#00D9F5"/>
+    </linearGradient>
+
+    <filter id="glow3" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- App Icon Background -->
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#bg3)" stroke="#1E2D4A" stroke-width="4"/>
+
+  <!-- Subtle Cardinal Time Markers -->
+  <g stroke="#334B77" stroke-width="4" stroke-linecap="round">
+    <line x1="256" y1="36" x2="256" y2="54"/>
+    <line x1="256" y1="458" x2="256" y2="476"/>
+    <line x1="36" y1="256" x2="54" y2="256"/>
+    <line x1="458" y1="256" x2="476" y2="256"/>
+  </g>
+
+  <!-- Concentric Background Tracks -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#162238" stroke-width="24"/>
+  <circle cx="256" cy="256" r="136" fill="none" stroke="#162238" stroke-width="24"/>
+  <circle cx="256" cy="256" r="96" fill="none" stroke="#162238" stroke-width="24"/>
+
+  <!-- Outer Smart Ring (Hours / Macro Cycle) -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#outerArc)" stroke-width="24"
+          stroke-linecap="round" stroke-dasharray="760 1200" transform="rotate(-90 256 256)"
+          filter="url(#glow3)"/>
+
+  <!-- Middle Smart Ring (Minutes / Focus Session) -->
+  <circle cx="256" cy="256" r="136" fill="none" stroke="url(#midArc)" stroke-width="24"
+          stroke-linecap="round" stroke-dasharray="540 1000" transform="rotate(-90 256 256)"
+          filter="url(#glow3)"/>
+
+  <!-- Inner Smart Ring (Seconds / AI Optimization) -->
+  <circle cx="256" cy="256" r="96" fill="none" stroke="url(#innerArc)" stroke-width="24"
+          stroke-linecap="round" stroke-dasharray="410 800" transform="rotate(-90 256 256)"
+          filter="url(#glow3)"/>
+
+  <!-- Clock Hands Forming an Upward Check / Precision V -->
+  <path d="M 206 256 L 256 256 L 348 164" fill="none" stroke="#FFFFFF" stroke-width="14"
+        stroke-linecap="round" stroke-linejoin="round" filter="url(#glow3)"/>
+
+  <!-- Central AI Sparkle Star -->
+  <path d="M 256 208
+           C 260 238, 274 252, 304 256
+           C 274 260, 260 274, 256 304
+           C 252 274, 238 260, 208 256
+           C 238 252, 252 238, 256 208 Z"
+        fill="#FFFFFF" filter="url(#glow3)"/>
+
+  <!-- AI Spark at the Tip of the Main Chrono Hand -->
+  <path d="M 358 122
+           C 361 142, 371 152, 391 155
+           C 371 158, 361 168, 358 188
+           C 355 168, 345 158, 325 155
+           C 345 152, 355 142, 358 122 Z"
+        fill="#00F5A0" filter="url(#glow3)"/>
+</svg>

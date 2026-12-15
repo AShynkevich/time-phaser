@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">TimerThrough</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Session -->
+    <string name="phases">Phases</string>
+    <string name="start">Start</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="reset">Reset</string>
+    <string name="skip">Skip</string>
+    <string name="ready_to_start">Ready to start</string>
+    <string name="session_complete">All phases complete</string>
+    <string name="total_remaining">Total remaining %1$s</string>
+    <string name="phase_running">Running</string>
+    <string name="phase_ending_soon">Ending soon</string>
+    <string name="phase_done">Done</string>
+    <string name="phase_upcoming">Upcoming</string>
+
+    <!-- Profiles -->
+    <string name="profiles">Profiles</string>
+    <string name="add_profile">Add profile</string>
+    <string name="search_profiles">Search profiles</string>
+    <string name="no_matching_profiles">No profiles match “%1$s”.</string>
+    <string name="edit_profile">Edit</string>
+    <string name="duplicate_profile">Duplicate</string>
+    <string name="copy_name">%1$s (copy)</string>
+    <string name="copy_name_numbered">%1$s (copy %2$d)</string>
+    <string name="delete_profile">Delete</string>
+    <string name="delete_profile_title">Delete profile?</string>
+    <string name="delete_profile_message">“%1$s” will be removed permanently.</string>
+    <string name="empty_profiles">No profiles yet. Tap “Add profile” to create one.</string>
+    <string name="phases_count">%1$d phases</string>
+    <string name="total_summary">%1$s total</string>
+
+    <!-- Editor -->
+    <string name="new_profile">New profile</string>
+    <string name="edit_profile_title">Edit profile</string>
+    <string name="profile_name">Profile name</string>
+    <string name="add_phase">Add phase</string>
+    <string name="phase_name">Phase name</string>
+    <string name="duration_minutes">Minutes</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="remove_phase">Remove</string>
+    <string name="no_phases">No phases yet. Add at least one phase.</string>
+    <string name="error_name_required">Enter a profile name</string>
+    <string name="error_phase_name_required">Every phase needs a name</string>
+    <string name="error_duration_invalid">Enter a duration greater than zero for every phase</string>
+    <string name="error_no_phases">Add at least one phase</string>
+</resources>

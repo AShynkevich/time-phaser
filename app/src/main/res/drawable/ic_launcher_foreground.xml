@@ -1,0 +1,75 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <!-- Scaled into the 66dp (312px) Android Adaptive Icon Safe Zone -->
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="0.72"
+        android:scaleY="0.72">
+
+        <!-- Stopwatch Neck & Crown -->
+        <path
+            android:fillColor="#233362"
+            android:pathData="M242,84h28v24h-28z"/>
+        <path
+            android:fillColor="#00F2FE"
+            android:pathData="M232,62h48c6.6,0 12,5.4 12,12v0c0,6.6 -5.4,12 -12,12h-48c-6.6,0 -12,-5.4 -12,-12v0c0,-6.6 5.4,-12 12,-12z"/>
+
+        <!-- Dial Base -->
+        <path
+            android:fillColor="#0E152B"
+            android:strokeColor="#23325E"
+            android:strokeWidth="4"
+            android:pathData="M256,274m-168,0a168,168 0,1 1,336 0a168,168 0,1 1,-336 0"/>
+
+        <!-- Track Ring -->
+        <path
+            android:strokeColor="#1E2B52"
+            android:strokeWidth="22"
+            android:pathData="M256,128a146,146 0,1 1,0 292a146,146 0,1 1,0 -292"/>
+
+        <!-- Active Intelligent Progress Arc (270 degrees) -->
+        <path
+            android:strokeWidth="22"
+            android:strokeLineCap="round"
+            android:pathData="M256,128 A146,146 0 1,1 110,274">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:startX="140"
+                    android:startY="128"
+                    android:endX="380"
+                    android:endY="400"
+                    android:type="linear">
+                    <item android:offset="0.0" android:color="#FF00F5A0"/>
+                    <item android:offset="0.4" android:color="#FF00D9F5"/>
+                    <item android:offset="0.8" android:color="#FF7B2FF7"/>
+                    <item android:offset="1.0" android:color="#FFFF2E93"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Neural Circuit Lines -->
+        <path
+            android:strokeColor="#00D9F5"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:pathData="M218,274 L184,274 L166,252 M184,274 L166,298 M256,312 L256,348 L232,368 M256,348 L280,368"/>
+
+        <!-- Timer Hand -->
+        <path
+            android:strokeColor="#85F7FF"
+            android:strokeWidth="10"
+            android:strokeLineCap="round"
+            android:pathData="M256,274 L336,194"/>
+
+        <!-- Central AI Sparkle Core -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M256,210 C262,248 282,268 320,274 C282,280 262,300 256,338 C250,300 230,280 192,274 C230,268 250,248 256,210 Z"/>
+    </group>
+</vector>
