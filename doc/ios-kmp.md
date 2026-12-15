@@ -9,7 +9,8 @@ It is intentionally a first slice, not a shippable iOS app yet.
 
 - New `:shared` Kotlin Multiplatform module (`shared/`) with:
   - `jvm()` target consumed by the Android app (same package names, no import changes),
-  - `iosArm64`, `iosSimulatorArm64`, `iosX64` targets.
+  - `iosArm64` and `iosSimulatorArm64` targets (Apple Silicon; Intel simulators can be
+    added later as a fat simulator slice).
 - Moved pure logic into `shared/src/commonMain`:
   - `domain/model/*` (Phase, TimerProfile, PhaseStatus),
   - `domain/timer/*` (Clock, TimerEngine),
@@ -41,12 +42,10 @@ iOS framework (requires macOS + Xcode):
 
 ```bash
 ./gradlew :shared:linkReleaseFrameworkIosArm64 \
-  :shared:linkReleaseFrameworkIosSimulatorArm64 \
-  :shared:linkReleaseFrameworkIosX64
+  :shared:linkReleaseFrameworkIosSimulatorArm64
 xcodebuild -create-xcframework \
   -framework shared/build/bin/iosArm64/releaseFramework/shared.framework \
   -framework shared/build/bin/iosSimulatorArm64/releaseFramework/shared.framework \
-  -framework shared/build/bin/iosX64/releaseFramework/shared.framework \
   -output shared/build/XCFrameworks/shared.xcframework
 ```
 
