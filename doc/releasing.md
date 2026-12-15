@@ -15,7 +15,7 @@ keytool -genkeypair -v \
   -keystore keystore/release.jks \
   -alias timerthrough -keyalg RSA -keysize 4096 -validity 10000 \
   -storepass "<store-password>" -keypass "<key-password>" \
-  -dname "CN=TimerThrough, O=<owner>, C=<country>"
+  -dname "CN=TimePhaser, O=<owner>, C=<country>"
 ```
 
 ## 2. Local signed builds (optional)
@@ -50,7 +50,7 @@ Add these under **Settings → Secrets and variables → Actions**:
 3. Tag and push:
 
    ```bash
-   git tag -a v1.0.0 -m "TimerThrough 1.0.0"
+   git tag -a v1.0.0 -m "TimePhaser 1.0.0"
    git push origin v1.0.0
    ```
 

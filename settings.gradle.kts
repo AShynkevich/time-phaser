@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TimerThrough"
+rootProject.name = "TimePhaser"
 include(":app")

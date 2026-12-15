@@ -16,13 +16,13 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.example.timerthrough"
+    namespace = "com.ashynkevich.timephaser"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.timerthrough"
+        applicationId = "com.ashynkevich.timephaser"
         minSdk = 28
         targetSdk = 37
         versionCode = 1

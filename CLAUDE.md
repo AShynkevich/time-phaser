@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-Context file for AI assistants working on **TimerThrough** (Android).
+Context file for AI assistants working on **TimePhaser** (Android).
 
 Project conventions: @rules/kotlin-conventions.md
 
 ## 1. Product idea
 
-TimerThrough is a **structured session timer**. The user defines reusable *timer profiles*
+TimePhaser is a **structured session timer**. The user defines reusable *timer profiles*
 and runs them; each profile is a named, ordered sequence of *phases* with fixed durations.
 
 Example profile — *Assessment session* (90 min total):
@@ -40,7 +40,7 @@ sees *where they are* in the session and *how much time is left* in the current 
 - **Java/Kotlin target:** JVM 11
 - **Architecture components available:** `activity-compose`, `lifecycle-runtime-ktx`
 - **Testing:** JUnit4, AndroidX Test/JUnit, Espresso, Compose UI Test
-- Single module: `:app`, package `com.example.timerthrough`
+- Single module: `:app`, package `com.ashynkevich.timephaser`
 
 Only the default Compose template is implemented so far (`MainActivity.kt` renders a
 "Hello Android" `Greeting`). Everything else is greenfield.
@@ -48,10 +48,10 @@ Only the default Compose template is implemented so far (`MainActivity.kt` rende
 ## 3. Project structure
 
 ```
-TimerThrough/
+TimePhaser/
 ├── app/
 │   └── src/main/
-│       ├── java/com/example/timerthrough/
+│       ├── java/com/ashynkevich/timephaser/
 │       │   ├── MainActivity.kt          # single activity, Compose entry point
 │       │   └── ui/theme/                # Color.kt, Theme.kt, Type.kt
 │       ├── res/                         # values, drawables, mipmaps, xml rules

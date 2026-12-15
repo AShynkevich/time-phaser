@@ -1,4 +1,4 @@
-# TimerThrough — Implementation Plan
+# TimePhaser — Implementation Plan
 
 Status: planned · Target: v1 (session timer + profile editing + persistence)
 
@@ -27,8 +27,8 @@ No DI framework: a small `AppContainer` in a custom `Application` supplies the r
 ## Project structure
 
 ```
-com.example.timerthrough/
-├── TimerThroughApp.kt              # Application + AppContainer
+com.ashynkevich.timephaser/
+├── TimePhaserApp.kt              # Application + AppContainer
 ├── MainActivity.kt                 # NavHost
 ├── domain/
 │   ├── model/Phase.kt
@@ -181,7 +181,7 @@ Deliberate deviations from the plan above, made to keep the first build low-risk
   DataStore + kotlinx.serialization. Still behind `ProfileRepository`, so swapping
   in DataStore/Room later is a one-file change. No extra serialization plugin.
 - **Navigation:** hand-rolled `rememberSaveable` route strings in
-  `ui/TimerThroughRoot.kt` (profiles → session/edit), instead of Navigation Compose.
+  `ui/TimePhaserRoot.kt` (profiles → session/edit), instead of Navigation Compose.
   Routes carry a per-navigation token so editor/session ViewModels are fresh on each
   entry and survive rotation.
 - **Session persistence:** the running session is not persisted across process
@@ -197,7 +197,7 @@ What exists:
 | Profiles | `ui/profiles/ProfileListViewModel.kt`, `ProfileListScreen.kt` |
 | Editor | `ui/editor/ProfileEditorViewModel.kt`, `ProfileEditorScreen.kt` |
 | Shared UI | `ui/components/PhaseRow.kt`, `ui/util/TimeFormat.kt`, `ui/theme/PhaseColors.kt` |
-| App shell | `TimerThroughApplication.kt`, `MainActivity.kt`, `ui/TimerThroughRoot.kt` |
+| App shell | `TimePhaserApplication.kt`, `MainActivity.kt`, `ui/TimePhaserRoot.kt` |
 | Feedback | `platform/AndroidSessionFeedback.kt`, `ui/session/SessionFeedback.kt` |
 | Tests | `app/src/test/...` (13 unit tests), `app/src/androidTest/...` (6 instrumented tests) |
 
