@@ -74,25 +74,13 @@ class ProfileValidationTest {
     }
 
     @Test
-    fun `phase that pushes the total past session time is flagged live`() {
+    fun `all phases are flagged while the total exceeds the session time`() {
         val state = draft(
             sessionTime = "5",
             phases = listOf(
                 PhaseDraft("1", "A", "3"),
                 PhaseDraft("2", "B", "3"),
-            ),
-        )
-        assertEquals(listOf(null, PhaseDurationError.EXCEEDS), state.phaseDurationErrors())
-    }
-
-    @Test
-    fun `every phase keeping the total over the session limit is flagged`() {
-        val state = draft(
-            sessionTime = "5",
-            phases = listOf(
-                PhaseDraft("1", "A", "6"),
-                PhaseDraft("2", "B", "2"),
-                PhaseDraft("3", "C", "2"),
+                PhaseDraft("3", "C", "1"),
             ),
         )
         assertEquals(
@@ -106,17 +94,36 @@ class ProfileValidationTest {
     }
 
     @Test
-    fun `phases before the crossing stay clean`() {
+    fun `an edited earlier phase is highlighted when its increase pushes the total over`() {
         val state = draft(
-            sessionTime = "5",
+            sessionTime = "10",
             phases = listOf(
-                PhaseDraft("1", "A", "3"),
-                PhaseDraft("2", "B", "3"),
-                PhaseDraft("3", "C", "1"),
+                PhaseDraft("1", "Head intro", "6"),
+                PhaseDraft("2", "Presentation", "3"),
+                PhaseDraft("3", "Outro", "3"),
             ),
         )
         assertEquals(
-            listOf(null, PhaseDurationError.EXCEEDS, PhaseDurationError.EXCEEDS),
+            listOf(
+                PhaseDurationError.EXCEEDS,
+                PhaseDurationError.EXCEEDS,
+                PhaseDurationError.EXCEEDS,
+            ),
+            state.phaseDurationErrors(),
+        )
+    }
+
+    @Test
+    fun `invalid phase text stays invalid while over the session time`() {
+        val state = draft(
+            sessionTime = "5",
+            phases = listOf(
+                PhaseDraft("1", "A", "6"),
+                PhaseDraft("2", "B", "bad"),
+            ),
+        )
+        assertEquals(
+            listOf(PhaseDurationError.EXCEEDS, PhaseDurationError.INVALID),
             state.phaseDurationErrors(),
         )
     }
