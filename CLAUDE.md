@@ -83,11 +83,6 @@ TimePhaser/
 Prefer the Android Studio IDE tools for edits (they respect unsaved buffers and undo
 history) and for searching; fall back to shell only when needed.
 
-### Device verification
-
-- If a **real (physical) device** is connected via `adb`, install and verify the build
-  there **first**. Use the emulator only when no real device is attached.
-
 ## 5. Conventions
 
 - **Kotlin + Compose only.** No XML layouts; UI is built with composables in `setContent`.

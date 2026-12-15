@@ -116,6 +116,17 @@ containers and missing `weight` usually break.
 
 ---
 
+## R5 — Verify on a connected real device first
+
+When a change is ready to verify on a device, `adb devices` decides the target:
+
+- If a **real (physical) device** is connected, install and verify the build there **first**.
+- Use the emulator only when no real device is attached.
+
+Never skip a connected real device in favour of the emulator.
+
+---
+
 ## Enforcement
 
 | Rule | Text | Machine |
@@ -124,6 +135,7 @@ containers and missing `weight` usually break.
 | R2 | this file | `rules/check-kotlin-rules.sh` (CI) and the `PostToolUse` hook in `.claude/settings.json` |
 | R3 | this file + review | `rules/check-kotlin-rules.sh` (unused imports); detekt `UnusedPrivateMember`/`Property`/`Parameter`; lint `UnusedResources` |
 | R4 | this file | orientation-qualified screenshot tests; instrumented rotation test |
+| R5 | this file | `adb devices` check; manual/instrumented run on the preferred target |
 
 Text rules are advisory; anything a tool can check should be checked by the tool, in CI, on the merge
 path.
