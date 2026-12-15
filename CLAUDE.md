@@ -61,6 +61,13 @@ TimePhaser/
 └── CLAUDE.md
 ```
 
+## 3.1 Git workflow rule
+
+- **Never run `git commit`, `git push`, `git tag`, or any history-rewriting command
+  without the owner's explicit approval for that action.** Editing files and showing
+  `git diff` / `git status` is fine; committing and pushing is not.
+- Never force-push or rewrite published history without explicit approval.
+
 ## 4. Commands
 
 ```bash
