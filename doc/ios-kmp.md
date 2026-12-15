@@ -40,8 +40,14 @@ Locally (Android only):
 iOS framework (requires macOS + Xcode):
 
 ```bash
-./gradlew :shared:assembleXCFramework
-# output: shared/build/XCFrameworks/release/shared.xcframework
+./gradlew :shared:linkReleaseFrameworkIosArm64 \
+  :shared:linkReleaseFrameworkIosSimulatorArm64 \
+  :shared:linkReleaseFrameworkIosX64
+xcodebuild -create-xcframework \
+  -framework shared/build/bin/iosArm64/releaseFramework/shared.framework \
+  -framework shared/build/bin/iosSimulatorArm64/releaseFramework/shared.framework \
+  -framework shared/build/bin/iosX64/releaseFramework/shared.framework \
+  -output shared/build/XCFrameworks/shared.xcframework
 ```
 
 In GitHub Actions: push to `feature/ios-kmp` or run the **iOS** workflow manually.
