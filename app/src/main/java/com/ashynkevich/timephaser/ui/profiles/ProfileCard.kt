@@ -41,12 +41,18 @@ internal fun ProfileCard(
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(Modifier.height(4.dp))
+            val actualLabel = formatDurationLabel(profile.totalDurationSec)
+            val totalLabel = if (profile.sessionDurationSec != profile.totalDurationSec) {
+                stringResource(
+                    R.string.total_summary_with_planned,
+                    actualLabel,
+                    formatDurationLabel(profile.sessionDurationSec),
+                )
+            } else {
+                stringResource(R.string.total_summary, actualLabel)
+            }
             Text(
-                text = stringResource(R.string.phases_count, profile.phases.size) +
-                    " · " + stringResource(
-                        R.string.total_summary,
-                        formatDurationLabel(profile.totalDurationSec),
-                    ),
+                text = stringResource(R.string.phases_count, profile.phases.size) + " · " + totalLabel,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -18,6 +18,7 @@ object DefaultProfiles {
             Phase(id = "expert-3", name = "3rd expert", durationSec = 20 * 60),
             Phase(id = "outro", name = "Outro", durationSec = 3 * 60),
         ),
+        sessionDurationSec = 90 * 60,
     )
 
     val all: List<TimerProfile> = listOf(assessmentSession)

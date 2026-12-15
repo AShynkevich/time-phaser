@@ -36,11 +36,17 @@
     <string name="empty_profiles">No profiles yet. Tap “Add profile” to create one.</string>
     <string name="phases_count">%1$d phases</string>
     <string name="total_summary">%1$s total</string>
+    <string name="total_summary_with_planned">%1$s of %2$s</string>
 
     <!-- Editor -->
     <string name="new_profile">New profile</string>
     <string name="edit_profile_title">Edit profile</string>
     <string name="profile_name">Profile name</string>
+    <string name="session_time_minutes">Session time (min)</string>
+    <string name="actual_session_time">Actual session time: %1$s</string>
+    <string name="session_time_left">%1$s left of the session time</string>
+    <string name="session_time_exact">Phases cover the full session time</string>
+    <string name="session_time_over">Over the session time by %1$s</string>
     <string name="add_phase">Add phase</string>
     <string name="phase_name">Phase name</string>
     <string name="duration_minutes">Minutes</string>
@@ -52,4 +58,9 @@
     <string name="error_phase_name_required">Every phase needs a name</string>
     <string name="error_duration_invalid">Enter a duration greater than zero for every phase</string>
     <string name="error_no_phases">Add at least one phase</string>
+    <string name="error_session_time_invalid">Enter a session time greater than zero</string>
+    <string name="error_session_time_exceeded">Phases exceed the session time</string>
+    <string name="error_phase_duration_inline">Enter minutes greater than zero</string>
+    <string name="error_phase_exceeds_session">Exceeds the session time</string>
+    <string name="error_session_time_inline">Enter a session time greater than zero</string>
 </resources>

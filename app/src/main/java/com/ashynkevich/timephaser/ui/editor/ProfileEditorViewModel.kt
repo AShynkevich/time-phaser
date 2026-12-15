@@ -8,8 +8,9 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.ashynkevich.timephaser.data.ProfileRepository
 import com.ashynkevich.timephaser.domain.model.Phase
 import com.ashynkevich.timephaser.domain.model.TimerProfile
+import com.ashynkevich.timephaser.ui.util.minutesToInputText
+import com.ashynkevich.timephaser.ui.util.parseMinutesToSeconds
 import java.util.UUID
-import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -27,15 +28,36 @@ enum class EditorError {
     NO_PHASES,
     PHASE_NAME_REQUIRED,
     DURATION_INVALID,
+    SESSION_TIME_INVALID,
+    SESSION_TIME_EXCEEDED,
 }
 
 data class EditorUiState(
     val isNew: Boolean = true,
     val profileId: String? = null,
     val name: String = "",
+    val sessionTimeText: String = "",
     val phases: List<PhaseDraft> = emptyList(),
     val error: EditorError? = null,
-)
+) {
+    /** Fact session time: sum of every phase whose duration parses as valid. */
+    val actualDurationSec: Int
+        get() = phases.sumOf { parseMinutesToSeconds(it.durationText) ?: 0 }
+}
+
+/** First validation failure for the current draft, or null when it can be saved. */
+fun EditorUiState.validationError(): EditorError? {
+    if (name.isBlank()) return EditorError.NAME_REQUIRED
+    if (phases.isEmpty()) return EditorError.NO_PHASES
+    if (phases.any { it.name.isBlank() }) return EditorError.PHASE_NAME_REQUIRED
+    if (phases.any { parseMinutesToSeconds(it.durationText) == null }) {
+        return EditorError.DURATION_INVALID
+    }
+    val sessionDurationSec = parseMinutesToSeconds(sessionTimeText)
+        ?: return EditorError.SESSION_TIME_INVALID
+    if (actualDurationSec > sessionDurationSec) return EditorError.SESSION_TIME_EXCEEDED
+    return null
+}
 
 class ProfileEditorViewModel(
     private val repository: ProfileRepository,
@@ -49,12 +71,16 @@ class ProfileEditorViewModel(
             isNew = existing == null,
             profileId = existing?.id,
             name = existing?.name.orEmpty(),
+            sessionTimeText = existing?.let { minutesToInputText(it.sessionDurationSec) }.orEmpty(),
             phases = existing?.phases?.map { draftOf(it) } ?: listOf(newDraft()),
         ),
     )
     val uiState: StateFlow<EditorUiState> = _uiState.asStateFlow()
 
     fun setName(value: String) = _uiState.update { it.copy(name = value, error = null) }
+
+    fun setSessionTime(value: String) =
+        _uiState.update { it.copy(sessionTimeText = value, error = null) }
 
     fun setPhaseName(id: String, value: String) = updatePhase(id) { it.copy(name = value) }
 
@@ -75,35 +101,24 @@ class ProfileEditorViewModel(
 
     fun save(onSaved: () -> Unit) {
         val state = _uiState.value
-        val trimmedName = state.name.trim()
-        if (trimmedName.isEmpty()) {
-            _uiState.update { it.copy(error = EditorError.NAME_REQUIRED) }
-            return
-        }
-        if (state.phases.isEmpty()) {
-            _uiState.update { it.copy(error = EditorError.NO_PHASES) }
+        val error = state.validationError()
+        if (error != null) {
+            _uiState.update { it.copy(error = error) }
             return
         }
 
-        val phases = ArrayList<Phase>(state.phases.size)
-        for (draft in state.phases) {
-            val phaseName = draft.name.trim()
-            if (phaseName.isEmpty()) {
-                _uiState.update { it.copy(error = EditorError.PHASE_NAME_REQUIRED) }
-                return
-            }
-            val seconds = parseDurationSeconds(draft.durationText)
-            if (seconds == null) {
-                _uiState.update { it.copy(error = EditorError.DURATION_INVALID) }
-                return
-            }
-            phases.add(Phase(id = draft.id, name = phaseName, durationSec = seconds))
+        val phases = state.phases.map { draft ->
+            Phase(
+                id = draft.id,
+                name = draft.name.trim(),
+                durationSec = requireNotNull(parseMinutesToSeconds(draft.durationText)),
+            )
         }
-
         val profile = TimerProfile(
             id = existing?.id ?: UUID.randomUUID().toString(),
-            name = trimmedName,
+            name = state.name.trim(),
             phases = phases,
+            sessionDurationSec = requireNotNull(parseMinutesToSeconds(state.sessionTimeText)),
         )
 
         viewModelScope.launch {
@@ -140,19 +155,8 @@ class ProfileEditorViewModel(
         PhaseDraft(
             id = phase.id,
             name = phase.name,
-            durationText = minutesText(phase.durationSec),
+            durationText = minutesToInputText(phase.durationSec),
         )
-
-    private fun minutesText(durationSec: Int): String {
-        val minutes = durationSec / 60.0
-        return if (minutes % 1.0 == 0.0) minutes.toInt().toString() else minutes.toString()
-    }
-
-    private fun parseDurationSeconds(text: String): Int? {
-        val minutes = text.trim().replace(',', '.').toDoubleOrNull() ?: return null
-        if (minutes <= 0.0) return null
-        return (minutes * 60).roundToInt().takeIf { it > 0 }
-    }
 
     companion object {
         fun factory(

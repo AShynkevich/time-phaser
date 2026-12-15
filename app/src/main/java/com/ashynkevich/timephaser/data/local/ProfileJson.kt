@@ -24,6 +24,7 @@ object ProfileJson {
                 JSONObject()
                     .put("id", profile.id)
                     .put("name", profile.name)
+                    .put("sessionDurationSec", profile.sessionDurationSec)
                     .put("phases", phases),
             )
         }
@@ -53,6 +54,8 @@ object ProfileJson {
                     id = obj.getString("id"),
                     name = obj.getString("name"),
                     phases = phases,
+                    // Older saved profiles have no planned session time: fall back to their fact total.
+                    sessionDurationSec = obj.optInt("sessionDurationSec", phases.sumOf { it.durationSec }),
                 ),
             )
         }

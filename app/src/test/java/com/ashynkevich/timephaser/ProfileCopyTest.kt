@@ -16,6 +16,7 @@ class ProfileCopyTest {
             Phase("intro", "Head intro", 180),
             Phase("candidate", "Candidate", 600),
         ),
+        sessionDurationSec = 1200,
     )
 
     @Test
@@ -36,6 +37,21 @@ class ProfileCopyTest {
             assertEquals(original.name, duplicated.name)
             assertEquals(original.durationSec, duplicated.durationSec)
         }
+    }
+
+    @Test
+    fun `planned session time is preserved by a copy`() {
+        val copy = source.duplicated("Copy")
+
+        assertEquals(1200, copy.sessionDurationSec)
+        assertEquals(420, copy.remainingSessionSec)
+    }
+
+    @Test
+    fun `remaining session time is negative when phases exceed it`() {
+        val over = source.copy(sessionDurationSec = 600)
+
+        assertEquals(-180, over.remainingSessionSec)
     }
 
     @Test

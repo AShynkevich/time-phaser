@@ -9,12 +9,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -35,6 +33,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ashynkevich.timephaser.R
 import com.ashynkevich.timephaser.TimePhaserApplication
 import com.ashynkevich.timephaser.ui.theme.TimePhaserTheme
+import com.ashynkevich.timephaser.ui.util.parseMinutesToSeconds
 
 @Composable
 fun ProfileEditorScreen(
@@ -57,6 +56,7 @@ fun ProfileEditorScreen(
     ProfileEditorContent(
         state = state,
         onNameChange = viewModel::setName,
+        onSessionTimeChange = viewModel::setSessionTime,
         onPhaseNameChange = viewModel::setPhaseName,
         onPhaseDurationChange = viewModel::setPhaseDuration,
         onAddPhase = viewModel::addPhase,
@@ -72,6 +72,7 @@ fun ProfileEditorScreen(
 private fun ProfileEditorContent(
     state: EditorUiState,
     onNameChange: (String) -> Unit,
+    onSessionTimeChange: (String) -> Unit,
     onPhaseNameChange: (String, String) -> Unit,
     onPhaseDurationChange: (String, String) -> Unit,
     onAddPhase: () -> Unit,
@@ -81,6 +82,10 @@ private fun ProfileEditorContent(
     onSave: () -> Unit,
     onCancel: () -> Unit,
 ) {
+    val phaseErrors = state.phaseDurationErrors()
+    val sessionTimeInvalid = state.sessionTimeText.isNotBlank() &&
+        parseMinutesToSeconds(state.sessionTimeText) == null
+
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(
             modifier = Modifier
@@ -124,6 +129,18 @@ private fun ProfileEditorContent(
                     modifier = Modifier.fillMaxWidth(),
                 )
 
+                OutlinedTextField(
+                    value = state.sessionTimeText,
+                    onValueChange = onSessionTimeChange,
+                    label = { Text(stringResource(R.string.session_time_minutes)) },
+                    singleLine = true,
+                    isError = sessionTimeInvalid,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+
+                SessionTimeSummary(state)
+
                 state.error?.let { error ->
                     Text(
                         text = stringResource(error.messageRes()),
@@ -135,6 +152,7 @@ private fun ProfileEditorContent(
                 state.phases.forEachIndexed { index, phase ->
                     PhaseEditorCard(
                         phase = phase,
+                        durationError = phaseErrors.getOrNull(index),
                         canMoveUp = index > 0,
                         canMoveDown = index < state.phases.lastIndex,
                         onNameChange = { onPhaseNameChange(phase.id, it) },
@@ -153,62 +171,13 @@ private fun ProfileEditorContent(
     }
 }
 
-@Composable
-private fun PhaseEditorCard(
-    phase: PhaseDraft,
-    canMoveUp: Boolean,
-    canMoveDown: Boolean,
-    onNameChange: (String) -> Unit,
-    onDurationChange: (String) -> Unit,
-    onMoveUp: () -> Unit,
-    onMoveDown: () -> Unit,
-    onRemove: () -> Unit,
-) {
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                OutlinedTextField(
-                    value = phase.name,
-                    onValueChange = onNameChange,
-                    label = { Text(stringResource(R.string.phase_name)) },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = phase.durationText,
-                    onValueChange = onDurationChange,
-                    label = { Text(stringResource(R.string.duration_minutes)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.width(110.dp),
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = onMoveUp, enabled = canMoveUp) {
-                    Text(stringResource(R.string.move_up))
-                }
-                TextButton(onClick = onMoveDown, enabled = canMoveDown) {
-                    Text(stringResource(R.string.move_down))
-                }
-                TextButton(onClick = onRemove) {
-                    Text(stringResource(R.string.remove_phase))
-                }
-            }
-        }
-    }
-}
-
 private fun EditorError.messageRes(): Int = when (this) {
     EditorError.NAME_REQUIRED -> R.string.error_name_required
     EditorError.NO_PHASES -> R.string.error_no_phases
     EditorError.PHASE_NAME_REQUIRED -> R.string.error_phase_name_required
     EditorError.DURATION_INVALID -> R.string.error_duration_invalid
+    EditorError.SESSION_TIME_INVALID -> R.string.error_session_time_invalid
+    EditorError.SESSION_TIME_EXCEEDED -> R.string.error_session_time_exceeded
 }
 
 @Preview(showBackground = true)
@@ -219,12 +188,14 @@ private fun ProfileEditorPreview() {
             state = EditorUiState(
                 isNew = true,
                 name = "Assessment session",
+                sessionTimeText = "90",
                 phases = listOf(
                     PhaseDraft("1", "Head intro", "3"),
                     PhaseDraft("2", "Presentation", "3"),
                 ),
             ),
             onNameChange = {},
+            onSessionTimeChange = {},
             onPhaseNameChange = { _, _ -> },
             onPhaseDurationChange = { _, _ -> },
             onAddPhase = {},
