@@ -7,6 +7,8 @@ import com.ashynkevich.timephaser.data.local.JsonProfileRepository
 import com.ashynkevich.timephaser.platform.AndroidSessionFeedback
 import com.ashynkevich.timephaser.platform.PhaseAlarmScheduler
 import com.ashynkevich.timephaser.platform.PhaseNotifier
+import com.ashynkevich.timephaser.platform.SharedPrefsActiveSessionStore
+import com.ashynkevich.timephaser.ui.session.ActiveSessionStore
 import com.ashynkevich.timephaser.ui.session.SessionAlarmScheduler
 import com.ashynkevich.timephaser.ui.session.SessionFeedback
 import java.io.File
@@ -30,6 +32,10 @@ class AppContainer(context: Context) {
 
     val sessionAlarmScheduler: SessionAlarmScheduler by lazy {
         PhaseAlarmScheduler(appContext)
+    }
+
+    val activeSessionStore: ActiveSessionStore by lazy {
+        SharedPrefsActiveSessionStore(appContext)
     }
 }
 

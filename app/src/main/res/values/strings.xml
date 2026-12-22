@@ -18,6 +18,8 @@
     <string name="phase_channel_name">Phase alerts</string>
     <string name="phase_channel_description">Alerts when a session phase starts or finishes</string>
     <string name="phase_started_notification">Phase started: %1$s</string>
+    <string name="session_badge_running">Running</string>
+    <string name="session_badge_paused">Paused</string>
     <string name="total_remaining">Total remaining %1$s</string>
     <string name="phase_running">Running</string>
     <string name="phase_ending_soon">Ending soon</string>
