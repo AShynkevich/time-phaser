@@ -5,6 +5,9 @@ import android.content.Context
 import com.ashynkevich.timephaser.data.ProfileRepository
 import com.ashynkevich.timephaser.data.local.JsonProfileRepository
 import com.ashynkevich.timephaser.platform.AndroidSessionFeedback
+import com.ashynkevich.timephaser.platform.PhaseAlarmScheduler
+import com.ashynkevich.timephaser.platform.PhaseNotifier
+import com.ashynkevich.timephaser.ui.session.SessionAlarmScheduler
 import com.ashynkevich.timephaser.ui.session.SessionFeedback
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
@@ -24,6 +27,10 @@ class AppContainer(context: Context) {
     val sessionFeedback: SessionFeedback by lazy {
         AndroidSessionFeedback(appContext)
     }
+
+    val sessionAlarmScheduler: SessionAlarmScheduler by lazy {
+        PhaseAlarmScheduler(appContext)
+    }
 }
 
 class TimePhaserApplication : Application() {
@@ -34,5 +41,6 @@ class TimePhaserApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        PhaseNotifier(this).ensureChannel()
     }
 }

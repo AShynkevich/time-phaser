@@ -90,25 +90,29 @@ internal fun CurrentPhaseCard(state: SessionUiState) {
 @Composable
 internal fun SessionControls(
     state: SessionUiState,
-    viewModel: SessionViewModel,
+    onStart: () -> Unit,
+    onPause: () -> Unit,
+    onResume: () -> Unit,
+    onSkip: () -> Unit,
+    onReset: () -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         when (state.lifecycle) {
             SessionLifecycle.IDLE -> {
-                Button(onClick = viewModel::start) {
+                Button(onClick = onStart) {
                     Text(stringResource(R.string.start))
                 }
             }
 
             SessionLifecycle.RUNNING -> {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = viewModel::pause) {
+                    Button(onClick = onPause) {
                         Text(stringResource(R.string.pause))
                     }
-                    OutlinedButton(onClick = viewModel::skipNext) {
+                    OutlinedButton(onClick = onSkip) {
                         Text(stringResource(R.string.skip))
                     }
-                    TextButton(onClick = viewModel::reset) {
+                    TextButton(onClick = onReset) {
                         Text(stringResource(R.string.reset))
                     }
                 }
@@ -116,20 +120,20 @@ internal fun SessionControls(
 
             SessionLifecycle.PAUSED -> {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = viewModel::resume) {
+                    Button(onClick = onResume) {
                         Text(stringResource(R.string.resume))
                     }
-                    OutlinedButton(onClick = viewModel::skipNext) {
+                    OutlinedButton(onClick = onSkip) {
                         Text(stringResource(R.string.skip))
                     }
-                    TextButton(onClick = viewModel::reset) {
+                    TextButton(onClick = onReset) {
                         Text(stringResource(R.string.reset))
                     }
                 }
             }
 
             SessionLifecycle.FINISHED -> {
-                Button(onClick = viewModel::reset) {
+                Button(onClick = onReset) {
                     Text(stringResource(R.string.reset))
                 }
             }
