@@ -1,6 +1,11 @@
 package com.ashynkevich.timephaser.ui.session
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -31,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ashynkevich.timephaser.R
 import com.ashynkevich.timephaser.TimePhaserApplication
@@ -45,16 +51,33 @@ fun SessionScreen(
     vmKey: String,
     onBack: () -> Unit,
 ) {
-    val application = LocalContext.current.applicationContext as TimePhaserApplication
+    val context = LocalContext.current
+    val application = context.applicationContext as TimePhaserApplication
     val viewModel: SessionViewModel = viewModel(
         key = vmKey,
         factory = SessionViewModel.factory(
             profileId = profileId,
             repository = application.container.profileRepository,
             feedback = application.container.sessionFeedback,
+            alarms = application.container.sessionAlarmScheduler,
         ),
     )
     val state by viewModel.uiState.collectAsState()
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { }
+    val startSession: () -> Unit = {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS,
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        viewModel.start()
+    }
 
     val view = LocalView.current
     val keepScreenOn = state.lifecycle == SessionLifecycle.RUNNING
@@ -93,7 +116,14 @@ fun SessionScreen(
                         ) {
                             CurrentPhaseCard(state)
                             Spacer(Modifier.height(12.dp))
-                            SessionControls(state = state, viewModel = viewModel)
+                            SessionControls(
+                                state = state,
+                                onStart = startSession,
+                                onPause = viewModel::pause,
+                                onResume = viewModel::resume,
+                                onSkip = viewModel::skipNext,
+                                onReset = viewModel::reset,
+                            )
                         }
                         Column(
                             modifier = Modifier
@@ -108,7 +138,14 @@ fun SessionScreen(
                 } else {
                     CurrentPhaseCard(state)
                     Spacer(Modifier.height(12.dp))
-                    SessionControls(state = state, viewModel = viewModel)
+                    SessionControls(
+                        state = state,
+                        onStart = startSession,
+                        onPause = viewModel::pause,
+                        onResume = viewModel::resume,
+                        onSkip = viewModel::skipNext,
+                        onReset = viewModel::reset,
+                    )
                     Spacer(Modifier.height(16.dp))
                     PhasesTitle()
                     Spacer(Modifier.height(8.dp))
