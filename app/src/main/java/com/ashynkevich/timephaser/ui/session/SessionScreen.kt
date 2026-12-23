@@ -23,12 +23,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -86,7 +87,22 @@ fun SessionScreen(
         onDispose { view.keepScreenOn = false }
     }
 
-    BackHandler(onBack = onBack)
+    var showLeaveDialog by rememberSaveable { mutableStateOf(false) }
+    val requestBack: () -> Unit = {
+        if (state.isActive) showLeaveDialog = true else onBack()
+    }
+    BackHandler(onBack = requestBack)
+
+    if (showLeaveDialog) {
+        LeaveSessionDialog(
+            running = state.lifecycle == SessionLifecycle.RUNNING,
+            onLeave = {
+                showLeaveDialog = false
+                onBack()
+            },
+            onStay = { showLeaveDialog = false },
+        )
+    }
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         BoxWithConstraints(
@@ -98,7 +114,7 @@ fun SessionScreen(
             val isShortHeight = maxHeight < SHORT_HEIGHT_THRESHOLD
 
             Column(modifier = Modifier.fillMaxSize()) {
-                SessionHeader(title = state.profile?.name.orEmpty(), onBack = onBack)
+                SessionHeader(title = state.profile?.name.orEmpty(), onBack = requestBack)
                 Spacer(Modifier.height(8.dp))
 
                 if (isShortHeight) {
@@ -152,24 +168,6 @@ fun SessionScreen(
                     PhaseList(state = state, modifier = Modifier.weight(1f))
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun SessionHeader(title: String, onBack: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.weight(1f),
-        )
-        TextButton(onClick = onBack) {
-            Text(stringResource(R.string.back))
         }
     }
 }

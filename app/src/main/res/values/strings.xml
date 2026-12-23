@@ -20,6 +20,12 @@
     <string name="phase_started_notification">Phase started: %1$s</string>
     <string name="session_badge_running">Running</string>
     <string name="session_badge_paused">Paused</string>
+    <string name="leave_session_running_title">Session is running</string>
+    <string name="leave_session_running_text">Leave it running in the background? You keep getting phase alerts and can return to it from the profiles list.</string>
+    <string name="leave_session_paused_title">Session is paused</string>
+    <string name="leave_session_paused_text">Leave it paused? You can resume it later from the profiles list.</string>
+    <string name="leave_session_confirm">Leave</string>
+    <string name="leave_session_stay">Stay</string>
     <string name="total_remaining">Total remaining %1$s</string>
     <string name="phase_running">Running</string>
     <string name="phase_ending_soon">Ending soon</string>
