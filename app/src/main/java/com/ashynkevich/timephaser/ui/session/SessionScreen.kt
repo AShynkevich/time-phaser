@@ -48,18 +48,18 @@ import com.ashynkevich.timephaser.ui.theme.TimePhaserTheme
 @Composable
 fun SessionScreen(
     profileId: String,
-    vmKey: String,
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
     val application = context.applicationContext as TimePhaserApplication
     val viewModel: SessionViewModel = viewModel(
-        key = vmKey,
+        key = "session-$profileId",
         factory = SessionViewModel.factory(
             profileId = profileId,
             repository = application.container.profileRepository,
             feedback = application.container.sessionFeedback,
             alarms = application.container.sessionAlarmScheduler,
+            sessionStore = application.container.activeSessionStore,
         ),
     )
     val state by viewModel.uiState.collectAsState()

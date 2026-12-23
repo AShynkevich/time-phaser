@@ -38,6 +38,7 @@ import com.ashynkevich.timephaser.R
 import com.ashynkevich.timephaser.TimePhaserApplication
 import com.ashynkevich.timephaser.data.DefaultProfiles
 import com.ashynkevich.timephaser.domain.model.TimerProfile
+import com.ashynkevich.timephaser.ui.session.SavedSession
 import com.ashynkevich.timephaser.ui.theme.TimePhaserTheme
 
 @Composable
@@ -48,12 +49,18 @@ fun ProfileListScreen(
 ) {
     val application = LocalContext.current.applicationContext as TimePhaserApplication
     val viewModel: ProfileListViewModel = viewModel(
-        factory = ProfileListViewModel.factory(application.container.profileRepository),
+        factory = ProfileListViewModel.factory(
+            repository = application.container.profileRepository,
+            activeSessionStore = application.container.activeSessionStore,
+            alarms = application.container.sessionAlarmScheduler,
+        ),
     )
     val profiles by viewModel.profiles.collectAsState()
+    val activeSession by viewModel.activeSession.collectAsState()
 
     ProfileListContent(
         profiles = profiles,
+        activeSession = activeSession,
         onOpenSession = onOpenSession,
         onEditProfile = onEditProfile,
         onDuplicateProfile = viewModel::duplicate,
@@ -65,6 +72,7 @@ fun ProfileListScreen(
 @Composable
 private fun ProfileListContent(
     profiles: List<TimerProfile>,
+    activeSession: SavedSession? = null,
     onOpenSession: (String) -> Unit,
     onEditProfile: (String) -> Unit,
     onDuplicateProfile: (TimerProfile, String) -> Unit,
@@ -141,6 +149,9 @@ private fun ProfileListContent(
                     items(filteredProfiles, key = { it.id }) { profile ->
                         ProfileCard(
                             profile = profile,
+                            activeState = activeSession
+                                ?.takeIf { it.profileId == profile.id }
+                                ?.state,
                             onOpen = { onOpenSession(profile.id) },
                             onEdit = { onEditProfile(profile.id) },
                             onDuplicate = {

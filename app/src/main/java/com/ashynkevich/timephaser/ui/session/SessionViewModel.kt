@@ -33,6 +33,7 @@ class SessionViewModel(
     private val clock: Clock = MonotonicClock,
     private val feedback: SessionFeedback = NoSessionFeedback,
     private val alarms: SessionAlarmScheduler = NoSessionAlarmScheduler,
+    private val sessionStore: ActiveSessionStore = NoActiveSessionStore,
 ) : ViewModel() {
 
     private val profile: TimerProfile? = repository.get(profileId)
@@ -41,12 +42,30 @@ class SessionViewModel(
     private var accumulatedMs = 0L
     private var segmentStartMs: Long? = null
     private var tickJob: Job? = null
+    private val persistence = SessionPersistence(sessionStore, clock)
 
     private val _uiState = MutableStateFlow(SessionUiState(profile = profile))
     val uiState: StateFlow<SessionUiState> = _uiState.asStateFlow()
 
     init {
+        restoreSavedSession(profileId)
         refresh()
+    }
+
+    private fun restoreSavedSession(profileId: String) {
+        val restored = persistence.restore(profile, profileId) ?: return
+        lifecycle = restored.lifecycle
+        accumulatedMs = restored.accumulatedMs
+        segmentStartMs = restored.segmentStartMs
+        if (restored.lifecycle == SessionLifecycle.RUNNING) {
+            val p = profile ?: return
+            alarms.schedule(p, restored.elapsedMs)
+            startTicking()
+        }
+    }
+
+    private fun persistSession() {
+        persistence.persist(profile, lifecycle, accumulatedMs, segmentStartMs)
     }
 
     fun start() {
@@ -58,6 +77,7 @@ class SessionViewModel(
         lifecycle = SessionLifecycle.RUNNING
         alarms.schedule(p, 0L)
         feedback.onPhaseStarted()
+        persistSession()
         startTicking()
         refresh()
     }
@@ -69,6 +89,7 @@ class SessionViewModel(
         lifecycle = SessionLifecycle.PAUSED
         tickJob?.cancel()
         alarms.cancel()
+        persistSession()
         refresh()
     }
 
@@ -78,6 +99,7 @@ class SessionViewModel(
         segmentStartMs = clock.nowMs()
         lifecycle = SessionLifecycle.RUNNING
         alarms.schedule(p, elapsedMs())
+        persistSession()
         startTicking()
         refresh()
     }
@@ -88,6 +110,7 @@ class SessionViewModel(
         segmentStartMs = null
         lifecycle = SessionLifecycle.IDLE
         alarms.cancel()
+        sessionStore.clear()
         refresh()
     }
 
@@ -109,6 +132,7 @@ class SessionViewModel(
             lifecycle = SessionLifecycle.FINISHED
             tickJob?.cancel()
             alarms.cancel()
+            sessionStore.clear()
         } else {
             accumulatedMs = nextStartMs
             segmentStartMs = if (lifecycle == SessionLifecycle.RUNNING) clock.nowMs() else null
@@ -118,6 +142,7 @@ class SessionViewModel(
             } else {
                 alarms.cancel()
             }
+            persistSession()
         }
         refresh()
     }
@@ -157,6 +182,7 @@ class SessionViewModel(
             segmentStartMs = null
             lifecycle = SessionLifecycle.FINISHED
             tickJob?.cancel()
+            sessionStore.clear()
         }
 
         val idle = lifecycle == SessionLifecycle.IDLE
@@ -192,9 +218,16 @@ class SessionViewModel(
             repository: ProfileRepository,
             feedback: SessionFeedback,
             alarms: SessionAlarmScheduler,
+            sessionStore: ActiveSessionStore,
         ): ViewModelProvider.Factory = viewModelFactory {
             initializer {
-                SessionViewModel(profileId, repository, feedback = feedback, alarms = alarms)
+                SessionViewModel(
+                    profileId = profileId,
+                    repository = repository,
+                    feedback = feedback,
+                    alarms = alarms,
+                    sessionStore = sessionStore,
+                )
             }
         }
     }

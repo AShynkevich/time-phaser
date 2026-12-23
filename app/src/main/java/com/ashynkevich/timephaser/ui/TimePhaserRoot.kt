@@ -26,10 +26,9 @@ fun TimePhaserRoot() {
     val token = segments.getOrNull(2)
 
     when {
-        kind == "session" && id != null && token != null -> {
+        kind == "session" && id != null -> {
             SessionScreen(
                 profileId = id,
-                vmKey = token,
                 onBack = { route = ROUTE_PROFILES },
             )
         }
@@ -44,7 +43,7 @@ fun TimePhaserRoot() {
 
         else -> {
             ProfileListScreen(
-                onOpenSession = { profileId -> route = "session/$profileId/${UUID.randomUUID()}" },
+                onOpenSession = { profileId -> route = "session/$profileId" },
                 onEditProfile = { profileId -> route = "edit/$profileId/${UUID.randomUUID()}" },
                 onAddProfile = { route = "edit/new/${UUID.randomUUID()}" },
             )
