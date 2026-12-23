@@ -44,14 +44,26 @@ Add these under **Settings → Secrets and variables → Actions**:
 
 ## 4. Cut a release
 
+One command from a clean `main` (after merging the release branch):
+
+```bash
+./scripts/release.sh 1.3.0
+```
+
+It bumps `versionCode` (+1) and `versionName`, runs the rules checker and unit tests,
+commits and pushes `main`, creates the annotated tag and pushes it — which triggers
+the workflow.
+
+Or do it by hand:
+
 1. Bump `versionCode` (monotonically increasing) and `versionName` in
    [`app/build.gradle.kts`](../app/build.gradle.kts).
 2. Merge to `main`.
 3. Tag and push:
 
    ```bash
-   git tag -a v1.0.0 -m "TimePhaser 1.0.0"
-   git push origin v1.0.0
+   git tag -a v1.3.0 -m "TimePhaser 1.3.0"
+   git push origin v1.3.0
    ```
 
 The workflow runs unit tests, rebuilds the keystore from secrets, runs

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -85,6 +86,67 @@ internal fun CurrentPhaseCard(state: SessionUiState) {
             )
         }
     }
+}
+
+@Composable
+internal fun SessionHeader(title: String, onBack: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.weight(1f),
+        )
+        TextButton(onClick = onBack) {
+            Text(stringResource(R.string.back))
+        }
+    }
+}
+
+@Composable
+internal fun LeaveSessionDialog(
+    running: Boolean,
+    onLeave: () -> Unit,
+    onStay: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onStay,
+        title = {
+            Text(
+                stringResource(
+                    if (running) {
+                        R.string.leave_session_running_title
+                    } else {
+                        R.string.leave_session_paused_title
+                    },
+                ),
+            )
+        },
+        text = {
+            Text(
+                stringResource(
+                    if (running) {
+                        R.string.leave_session_running_text
+                    } else {
+                        R.string.leave_session_paused_text
+                    },
+                ),
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onLeave) {
+                Text(stringResource(R.string.leave_session_confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onStay) {
+                Text(stringResource(R.string.leave_session_stay))
+            }
+        },
+    )
 }
 
 @Composable
